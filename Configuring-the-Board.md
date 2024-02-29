@@ -45,4 +45,7 @@ to the startup task before loading the config, recompile and flash. The board wi
 
 Remember to remove this statement and reflash the board to a normal firmware afterwards. The configuration will persist across reflashes.
 
+# Adding new configuration variables in a backward-compatible way
+
+Adding a new configuration at the end of the config structure is usually safe. Remember to add an `Optional<T>` around the raw value so that the case when the field is unset (for devices with old config) you do not get *unintended* zeroes for the config value.
 
